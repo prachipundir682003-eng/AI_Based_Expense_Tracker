@@ -4320,7 +4320,7 @@ input[type="button"].btn-block {
 }
 
 .input-group-prepend {
-    margin-right: -1px;
+    margin-right: 10px;
 }
 
 .input-group-append {
@@ -9472,12 +9472,12 @@ button.bg-dark:focus {
 }
 
 .p-5 {
-    padding: 3rem !important;
+    padding: 1rem !important;
 }
 
 .pt-5,
 .py-5 {
-    padding-top: 3rem !important;
+    padding-top: 2rem !important;
 }
 
 .pr-5,
@@ -9905,7 +9905,7 @@ button.bg-dark:focus {
     }
 
     .p-sm-5 {
-        padding: 3rem !important;
+        padding: 1rem !important;
     }
 
     .pt-sm-5,
@@ -10339,7 +10339,7 @@ button.bg-dark:focus {
     }
 
     .p-md-5 {
-        padding: 3rem !important;
+        padding: 2rem !important;
     }
 
     .pt-md-5,
@@ -10773,7 +10773,7 @@ button.bg-dark:focus {
     }
 
     .p-lg-5 {
-        padding: 3rem !important;
+        padding: 2rem !important;
     }
 
     .pt-lg-5,
@@ -11207,7 +11207,7 @@ button.bg-dark:focus {
     }
 
     .p-xl-5 {
-        padding: 3rem !important;
+        padding: 2rem !important;
     }
 
     .pt-xl-5,
@@ -11730,4 +11730,8 @@ body {
 .progress .progress-bar {
     font-size: 8px;
     line-height: 8px;
+}
+
+button.btn.btn-success {
+    margin-top: 10px !important;
 }

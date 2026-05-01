@@ -2,51 +2,68 @@
 
 {% block content %}
 <div class="container p-5">
-    <h2>Goal List</h2>
+    <h2 class="mb-4 text-primary">Goal List</h2>
 
     {% for goal in goals %}
     {% include "partials/_messages.html" %}
     <div id="goal-{{ goal.id }}"
-        style="background-color: rgba(0, 128, 0, 0.2); padding: 20px; margin-bottom: 20px; border-radius: 5px;">
-        <h3>{{ goal.name }}</h3>
-        <p><strong>Start Date:</strong> {{ goal.start_date }}</p>
-        <p><strong>End Date:</strong> {{ goal.end_date }}</p>
-        <p><strong>Amount to Save:</strong> &#8377; {{ goal.amount_to_save }}</p>
-        <p><strong>Current Saved Amount:</strong> &#8377; {{ goal.current_saved_amount }}</p>
+        class="goal-card"
+        style="background: linear-gradient(135deg, rgba(0, 128, 0, 0.1), rgba(0, 128, 0, 0.05)); padding: 25px; margin-bottom: 25px; border-radius: 15px; border: 1px solid rgba(0, 128, 0, 0.2); box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: all 0.3s ease;">
+        <h3 class="text-success mb-3">{{ goal.name }}</h3>
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Start Date:</strong> {{ goal.start_date }}</p>
+                <p><strong>End Date:</strong> {{ goal.end_date }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Amount to Save:</strong> <span class="text-primary">&#8377; {{ goal.amount_to_save }}</span></p>
+                <p><strong>Current Saved Amount:</strong> <span class="text-success">&#8377; {{ goal.current_saved_amount }}</span></p>
+            </div>
+        </div>
         {% if goal.calculate_progress.saved_percentage > 0 %}
-        <div class="progress" style="height: 20px;">
-            <div class="progress-bar" role="progressbar" style="width: {{ goal.calculate_progress.saved_percentage }}%;"
+        <div class="progress mb-3" style="height: 25px; border-radius: 12px;">
+            <div class="progress-bar bg-success" role="progressbar" style="width: {{ goal.calculate_progress.saved_percentage }}%; border-radius: 12px; transition: width 0.5s ease;"
                 aria-valuenow="{{ goal.calculate_progress.saved_percentage }}" aria-valuemin="0" aria-valuemax="100">
                 {{ goal.calculate_progress.saved_percentage }}%
             </div>
         </div>
-
         {% else %}
-        <p>Progress not available</p>
+        <p class="text-muted">Progress not available</p>
         {% endif %}
-        <p class="mt-2"><strong>Daily Savings Required:</strong> &#8377;
-            {{goal.calculate_progress.daily_savings_required }}
-        </p>
+        <p class="mt-2"><strong>Daily Savings Required:</strong> <span class="text-warning">&#8377; {{goal.calculate_progress.daily_savings_required }}</span></p>
 
-
-        <form method="post" action="{% url 'add_amount' goal.id %}">
-            {% csrf_token %}
-            <div class="form-group">
-                {{ add_amount_form.additional_amount.label_tag }}
-                {{ add_amount_form.additional_amount }}
-            </div>
-            <button type="submit" class="btn btn-primary btn-sm">Add Amount</button>
-
-        </form>
-        <form method="post" class="mt-2" action="{% url 'delete_goal' goal.id %}">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-danger btn-sm">Delete Goal</button>
-        </form>
+        <div class="mt-4">
+            <form method="post" action="{% url 'add_amount' goal.id %}" class="d-inline">
+                {% csrf_token %}
+                <div class="form-group d-inline-block mr-3">
+                    {{ add_amount_form.additional_amount.label_tag }}
+                    {{ add_amount_form.additional_amount }}
+                </div>
+                <button type="submit" class="btn btn-success btn-sm mr-2" style="border-radius: 20px; transition: all 0.3s ease;">Add Amount</button>
+            </form>
+            <form method="post" class="d-inline" action="{% url 'delete_goal' goal.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm" style="border-radius: 20px; transition: all 0.3s ease;">Delete Goal</button>
+            </form>
+        </div>
     </div>
-
-
     {% endfor %}
 
-    <a href="{% url 'add_goal' %}" class="btn btn-primary">Add Goal</a>
+    <a href="{% url 'add_goal' %}" class="btn btn-primary" style="border-radius: 25px; padding: 10px 20px; transition: all 0.3s ease;">Add Goal</a>
 </div>
+
+<style>
+.goal-card:hover {
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    transform: translateY(-5px);
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #28a745, #20c997);
+}
+</style>
 {% endblock %}

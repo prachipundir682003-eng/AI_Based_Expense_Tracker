@@ -5,6 +5,12 @@ class GoalForm(forms.ModelForm):
     class Meta:
         model = Goal
         fields = ['name', 'start_date', 'end_date', 'amount_to_save']
+        widgets = {
+            'name': forms.TextInput(attrs={'class': 'form-control'}),
+            'start_date': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
+            'end_date': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
+            'amount_to_save': forms.NumberInput(attrs={'class': 'form-control'}),
+        }
 
 
 class AddAmountForm(forms.Form):
@@ -13,5 +19,5 @@ class AddAmountForm(forms.Form):
         min_value=0,
         max_value=9999999,
         decimal_places=2,
-        widget=forms.NumberInput(attrs={'step': '0.01'})
+        widget=forms.NumberInput(attrs={'step': '0.01', 'class': 'form-control'})
     )

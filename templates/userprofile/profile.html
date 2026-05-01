@@ -11,10 +11,9 @@
 
     .form {
         height: 100%;
-        width: 50%;
-        padding: 20px;
-        margin: 5%;
-
+        width: 85%;
+        padding: 30px;
+        margin: 3%;
     }
 
     .form1 {
@@ -47,6 +46,94 @@
 
     .danger {
         margin: 10px;
+    }
+
+    /* Modern Input Styles like Login Page */
+    .input-wrapper input, .input-wrapper select, .input-wrapper textarea {
+        border-radius: 10px;
+        border: 2px solid rgba(0,123,255,0.3);
+        transition: all 0.3s ease;
+        background: rgba(255,255,255,0.8);
+        color: #333;
+        padding: 15px 20px;
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;
+        min-height: 45px;
+    }
+
+    .input-wrapper input:focus, .input-wrapper select:focus, .input-wrapper textarea:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        background: rgba(255,255,255,0.9);
+        outline: none;
+    }
+
+    .input-wrapper input::placeholder {
+        color: rgba(0,0,0,0.6);
+    }
+
+    .modern-input {
+        border-radius: 10px;
+        border: 2px solid rgba(0,123,255,0.3);
+        transition: all 0.3s ease;
+        background: rgba(255,255,255,0.8);
+        color: #333;
+        padding: 15px 20px;
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;
+        min-height: 45px;
+    }
+
+    .modern-input:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        background: rgba(255,255,255,0.9);
+        outline: none;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: #333;
+        display: flex;
+        align-items: center;
+    }
+
+    .form-group label i {
+        margin-right: 8px;
+        color: #007bff;
+        width: 16px;
+    }
+
+    .invalid-feedback {
+        color: #dc3545;
+        font-size: 0.875rem;
+        margin-top: 5px;
+    }
+
+    .form-text {
+        font-size: 0.875rem;
+        color: #6c757d;
+        margin-top: 5px;
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    .input-wrapper input:focus + .input-icon {
+        color: #007bff;
+    }
+
+    .input-icon {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #ccc;
+        pointer-events: none;
     }
 
     @media (max-width:850px) {
@@ -83,26 +170,73 @@
 
 
         {% csrf_token %}
-        <table>
+        <div class="row">
             {% for fm in form %}
-            <p class="label"> {{fm.label_tag}} </p> {{fm}} <span class="alert-danger danger"> {{fm.errors|striptags}}
-            </span><br><br>
+            <div class="col-lg-6 mb-4">
+                <div class="form-group">
+                    <label for="{{ fm.id_for_label }}" class="form-label">
+                        {% if fm.name == 'username' %}
+                            <i class="fas fa-user"></i> {{fm.label}}
+                        {% elif fm.name == 'first_name' %}
+                            <i class="fas fa-user-tag"></i> {{fm.label}}
+                        {% elif fm.name == 'last_name' %}
+                            <i class="fas fa-user-tag"></i> {{fm.label}}
+                        {% elif fm.name == 'email' %}
+                            <i class="fas fa-envelope"></i> {{fm.label}}
+                        {% else %}
+                            {{fm.label}}
+                        {% endif %}
+                    </label>
+                    <div class="input-wrapper">
+                        {{fm}}
+                    </div>
+                    {% if fm.errors %}
+                    <div class="invalid-feedback d-block">
+                        {{fm.errors|striptags}}
+                    </div>
+                    {% endif %}
+                    {% if fm.help_text %}
+                    <small class="form-text text-muted">{{fm.help_text}}</small>
+                    {% endif %}
+                </div>
+            </div>
             {% endfor %}
-        </table>
-        <input type="submit" class="btn btn-primary" value="Update">
+        </div>
+        <div class="text-center mt-4">
+            <input type="submit" class="btn btn-primary" value="Update">
+        </div>
 
     </form>
 
-    <div class="form1">
-        <form action="{%url 'addSource'%}" method="POST">
+    <div class="form1" style="margin-top: 50px;">
+        <h4 class="mb-3" style="margin-top: 30px; margin-bottom: 25px;"><i class="fas fa-plus-circle text-success"></i> Add Income Sources</h4>
+        <form action="{%url 'addSource'%}" method="POST" class="mb-4">
             {% csrf_token %}
-            <div> Add Income Sources : </div>
-            <input type="text" placeholder="Source" name="Source">
-            <input type="submit" class="btn btn-primary m-2">
+            <div class="input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-money-bill-wave"></i></span>
+                </div>
+                <input type="text" placeholder="Enter income source (e.g., Salary, Freelance)" name="Source" class="form-control modern-input" required>
+                <div class="input-group-append">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-plus"></i> Add Source
+                    </button>
+                </div>
+            </div>
         </form>
-        <div>
+        <h5 class="mb-3"><i class="fas fa-list-ul text-info"></i> Your Income Sources</h5>
+        <div class="list-group">
             {% for source in sources %}
-            <li class="list">{{source}} <a href="{%url 'deleteSource' source.id%}"> Delete</a></li>
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-money-bill-wave text-success mr-2"></i>{{source}}</span>
+                <a href="{%url 'deleteSource' source.id%}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to delete this income source?')">
+                    <i class="fas fa-trash"></i> Delete
+                </a>
+            </div>
+            {% empty %}
+            <div class="list-group-item text-muted">
+                <i class="fas fa-info-circle mr-2"></i>No income sources added yet.
+            </div>
             {% endfor %}
         </div>
     </div>

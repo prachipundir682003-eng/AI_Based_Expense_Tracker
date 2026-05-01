@@ -69,6 +69,7 @@
 <body>
 
     <div class="wrapper d-flex align-items-stretch">
+        {% if user.is_authenticated %}
         <nav id="sidebar">
             <div class="custom-menu">
                 <button type="button" id="sidebarCollapse" class="btn btn-primary">
@@ -140,6 +141,7 @@
 
             </div>
         </nav>
+        {% endif %}
 
         <div class="content">
             {% include "navbar.html" %}

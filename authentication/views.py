@@ -50,39 +50,44 @@ class RegistrationView(View):
         context = {
             'fieldValues': request.POST
         }
-        try:
-            with transaction.atomic():
-                if not User.objects.filter(username=username).exists():
-                    if not User.objects.filter(email=email).exists():
-                        if len(password) < 6:
-                            messages.error(request, 'Password too short')
-                            return render(request, 'authentication/register.html', context)
-                        user = User.objects.create_user(
-                            username=username, email=email)
+        if not User.objects.filter(username=username).exists():
+            if not User.objects.filter(email=email).exists():
+                if len(password) < 6:
+                    messages.error(request, 'Password too short')
+                    return render(request, 'authentication/register.html', context)
+                try:
+                    with transaction.atomic():
+                        user = User.objects.create_user(username=username, email=email)
                         user.set_password(password)
                         user.is_active = False
                         user.save()
-                        email_subject = "Activate Your account"
-                        uidb64 = urlsafe_base64_encode(force_bytes(user.pk))
-                        domain = get_current_site(request).domain
-                        link = reverse('activate', kwargs={
-                            'uidb64': uidb64, 'token': account_activation_token.make_token(user)
-                        })
-                        activate_url = 'http://'+domain+link
-                        email_body = 'Hi ' + user.username + \
-                            ' please use this link to verify your account\n'+activate_url
-                        email = EmailMessage(
-                            email_subject,
-                            email_body,
-                            'hemantshirsath24@gmail.com',
-                            [email],
-                        )
-                        email.send(fail_silently=False)
-                        messages.success(
-                            request, 'Account created successfully. An email with activation link has been sent to your email.')
-                    return render(request, 'authentication/register.html')
-        except Exception as e:
-            messages.error(request, "Error Occured : "+str(e))
+                except Exception as e:
+                    messages.error(request, 'Error saving user: ' + str(e))
+                    return render(request, 'authentication/register.html', context)
+
+                email_subject = 'Activate Your account'
+                uidb64 = urlsafe_base64_encode(force_bytes(user.pk))
+                domain = get_current_site(request).domain
+                link = reverse('activate', kwargs={
+                    'uidb64': uidb64, 'token': account_activation_token.make_token(user)
+                })
+                activate_url = 'http://' + domain + link
+                email_body = 'Hi ' + user.username + \
+                    ' please use this link to verify your account\n' + activate_url
+                email_message = EmailMessage(
+                    email_subject,
+                    email_body,
+                    'hemantshirsath24@gmail.com',
+                    [email],
+                )
+                try:
+                    email_message.send(fail_silently=False)
+                    messages.success(request, 'Account created successfully. An email with activation link has been sent to your email.')
+                except Exception as e:
+                    messages.warning(request, 'Account created successfully, but activation email could not be sent. Please contact support.')
+                    messages.error(request, 'Email error: ' + str(e))
+                return render(request, 'authentication/register.html')
+        messages.error(request, 'Username or email already exists.')
         return render(request, 'authentication/register.html', context)
 
 
